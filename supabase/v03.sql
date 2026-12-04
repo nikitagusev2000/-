@@ -17,13 +17,13 @@ begin
  if public.my_role() not in ('admin','master') then
  new.life_state='active';
  new.details=jsonb_set(new.details,'{xp}','0'::jsonb);
- new.details=new.details-'health'-'items';
+ new.details=new.details-'health'-'items'-'injuries';
  end if;
  else
  new.stats_locked=old.stats_locked or old.status='approved' or new.status='approved';
  if public.my_role() not in ('admin','master') then
  if new.life_state<>old.life_state then raise exception 'Статус жизни меняет мастер'; end if;
- if new.details->'xp' is distinct from old.details->'xp' or new.details->'health' is distinct from old.details->'health' or new.details->'items' is distinct from old.details->'items' or (new.stats_locked and new.details->'stats' is distinct from old.details->'stats') then raise exception 'Игровые параметры меняет мастер'; end if;
+ if new.details->'xp' is distinct from old.details->'xp' or new.details->'health' is distinct from old.details->'health' or new.details->'items' is distinct from old.details->'items' or new.details->'injuries' is distinct from old.details->'injuries' or (new.stats_locked and new.details->'stats' is distinct from old.details->'stats') then raise exception 'Игровые параметры меняет мастер'; end if;
  end if;
  end if;
  return new;
@@ -64,7 +64,7 @@ alter table public.events add column if not exists enrollment boolean not null d
 alter table public.events add column if not exists capacity int not null default 8 check(capacity between 1 and 100);
 drop policy "own events" on public.events;
 create policy event_read on public.events for select to authenticated using(true);
-create policy event_staff on public.events for all to authenticated using(public.my_role() in ('admin','master') or owner_id=auth.uid()) with check(public.my_role() in ('admin','master') or owner_id=auth.uid());
+create policy event_staff on public.events for all to authenticated using(public.my_role() in ('admin','master') ) with check(public.my_role() in ('admin','master'));
 create table public.event_entries(event_id uuid references public.events(id) on delete cascade, character_id uuid references public.characters(id) on delete cascade, status text not null default 'pending' check(status in ('pending','accepted','rejected','rewarded')), primary key(event_id,character_id));
 alter table public.event_entries enable row level security;
 create policy entry_read on public.event_entries for select to authenticated using(public.my_role() in ('admin','master') or exists(select 1 from public.characters c where c.id=character_id and c.owner_id=auth.uid()));
