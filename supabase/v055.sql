@@ -67,7 +67,7 @@ if not staff and exists(select 1 from public.rp_channels where id=p.channel_id a
 if message is null or length(trim(message)) not between 1 and 12000 then raise exception 'Недопустимая длина поста';end if;
 update public.rp_posts set body=trim(message),edited_at=now() where id=pid;
 end $$;
-create function public.rp_send_npc(ch uuid,cid uuid,message text) returns uuid language plpgsql security definer set search_path='' as $$
+create function public.rp_send_npc(ch uuid,cid uuid,message text) returns uuid language plpgsql security definer set search_path='' as $npc_send$
 declare p uuid;c public.characters%rowtype;r public.rp_channels%rowtype;nick text;
 begin
 if auth.uid() is null then raise exception 'Войдите в аккаунт';end if;
@@ -77,7 +77,7 @@ select * into c from public.characters where id=cid and owner_id=auth.uid() and 
 if not found or (r.faction<>'Общий' and coalesce(c.details->>'faction','')<>r.faction) then raise exception 'Персонаж недоступен';end if;
 select coalesce(nullif(trim(raw_user_meta_data->>'display_name'),''),'Игрок '||left(id::text,8)) into nick from auth.users where id=auth.uid();
 insert into public.rp_posts(channel_id,character_id,author_id,character_name,player_name,body) values(ch,cid,auth.uid(),c.name,nick,trim(message)) returning id into p;
-return p;end $$;
+return p;end $npc_send$;
 revoke all on function public.rp_send_npc(uuid,uuid,text) from public,anon;
 grant execute on function public.rp_send_npc(uuid,uuid,text) to authenticated;
 commit;
