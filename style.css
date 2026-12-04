@@ -14,3 +14,25 @@ header nav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2p
 header .version{flex:none;margin:0;padding:9px 10px 0;border-top:1px solid var(--line);font-size:11px}
 .menu-toggle{display:none}
 @media(max-width:700px){header{position:sticky;top:0;z-index:20;height:auto;max-height:85vh;max-height:85dvh;padding:12px 16px;gap:10px}.brand{padding:0}.brand h1{font-size:24px}.menu-toggle{display:block;margin:0;align-self:flex-start;padding:7px 12px}header nav{display:none;flex:0 1 auto;max-height:58vh;max-height:58dvh}header.menu-open nav{display:flex}header .version{display:none}}
+
+/* Walls & Wings: military archive theme */
+:root{--bg:#141813;--panel:#222820;--line:#41493b;--gold:#d7bd87;--muted:#a9b2a0;--ink:#e8e7db}
+body{color:var(--ink);background:radial-gradient(ellipse at 85% 0,#30382a 0,transparent 55%),repeating-linear-gradient(115deg,#ffffff02 0 1px,transparent 1px 7px),var(--bg)}
+header{background:linear-gradient(160deg,#242c23,#151b16 65%);border-right:1px solid #555d48;box-shadow:5px 0 25px #0004}
+.brand{border-bottom:1px solid #62664c;padding-bottom:15px}.brand h1{letter-spacing:2px;color:var(--gold);font-family:Georgia,serif;text-shadow:0 2px 3px #000}.brand small{font-size:11px;letter-spacing:.5px}
+.brand-mark{display:block;width:46px;height:50px;margin-bottom:8px;color:var(--gold)}
+.nav-group h2{color:#b6a77d;letter-spacing:1.6px}
+header nav button{color:#d6dbce;border-radius:4px}header nav button:hover{background:#343e30}
+header nav button[aria-current="page"]{background:linear-gradient(90deg,#4a5038,#30392b);border-color:#77734e;border-left:3px solid var(--gold);padding-left:8px}
+header nav{scrollbar-color:#777b60 transparent}
+.hero{position:relative;isolation:isolate;min-height:235px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden;border-radius:7px;border:1px solid #77745b;background:linear-gradient(90deg,#161b16f5 0%,#1b211bd9 34%,#1b211b35 100%),url('./assets/walls-dusk.svg') center right/cover;box-shadow:0 12px 32px #0005;padding:clamp(22px,4vw,48px)}
+.hero:after{content:'';position:absolute;inset:8px;border:1px solid #d7bd8730;pointer-events:none;z-index:-1}
+.hero span{color:#e3c58e;font-weight:700;letter-spacing:3px}.hero h2{max-width:650px;color:#f1e9d4;text-shadow:0 2px 8px #000;font-size:clamp(27px,4vw,46px)}.hero p{max-width:480px;margin:0;color:#d5d7c8;font-size:14px}
+main>h2{font-family:Georgia,serif;font-size:clamp(24px,3vw,32px);color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:12px}
+.panel,article{background:linear-gradient(145deg,#2a3026,#20261f);border-color:var(--line);border-radius:7px;box-shadow:0 5px 18px #0003}
+article h3{color:#e4d4ae}button,input,textarea,select{background:#191f19;border-color:#555f4b;border-radius:5px;color:var(--ink)}
+button{background:linear-gradient(#394432,#2b3528);border-color:#59654e}button:hover,button:focus-visible{border-color:var(--gold);background:#46513b}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:#c5ad79;color:#181e16}
+label{color:#d2d8c8}input:focus,textarea:focus,select:focus{outline:2px solid #b8a475;outline-offset:1px}
+.tag{background:#3a3d29;border-color:#81734d;color:#e8d19d;border-radius:4px}.portrait{border:1px solid #6a7058;border-radius:5px}
+#notice:not(:empty){padding:10px 14px;background:#302c20;border-left:3px solid var(--gold)}
+@media(max-width:700px){.brand-mark{display:none}.brand{padding-bottom:8px}.hero{min-height:180px;padding:22px}.hero h2{font-size:28px}.hero p{font-size:12px}}
