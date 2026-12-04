@@ -1,4 +1,4 @@
-import {campaignHub} from './campaign.js?v=4';
+import {campaignHub} from './campaign.js?v=401';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
 const stats=['Сила','Скорость','Ловкость','Выносливость','Интеллект','Восприятие'];
