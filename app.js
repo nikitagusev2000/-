@@ -1,6 +1,6 @@
 import {rpChannels} from './rp.js?v=5022';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=5023';
+import {releases} from './updates.js?v=5024';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
