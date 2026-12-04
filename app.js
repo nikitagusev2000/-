@@ -1,8 +1,9 @@
-import {economy} from './economy.js?v=602';
-import {npcAdmin} from './npc-admin.js?v=602';
-import {rpChannels} from './rp.js?v=602';
+import {moscowClock} from './weather.js?v=603';
+import {economy} from './economy.js?v=603';
+import {npcAdmin} from './npc-admin.js?v=603';
+import {rpChannels} from './rp.js?v=603';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=602';
+import {releases} from './updates.js?v=603';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
@@ -46,3 +47,4 @@ function menuOpen(open){sidebar.classList.toggle('menu-open',open);menuToggle.se
 menuToggle.onclick=()=>menuOpen(!sidebar.classList.contains('menu-open'));
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page');menuOpen(false);return run(views[b.dataset.view])});
 await run(async()=>{if(config.url&&config.anonKey){const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');client=createClient(config.url,config.anonKey);const {data}=await client.auth.getSession();user=data.session?.user||null}await load();views.characters()});
+const worldClock=document.querySelector('#world-clock');if(worldClock)moscowClock(worldClock);
