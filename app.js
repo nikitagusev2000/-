@@ -1,5 +1,5 @@
-import {military} from './military.js?v=501';
-import {releases} from './updates.js?v=501';
+import {military} from './military.js?v=5021';
+import {releases} from './updates.js?v=5021';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
