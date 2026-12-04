@@ -1,9 +1,9 @@
-import {moscowClock,climateAdmin} from './weather.js?v=604';
-import {economy} from './economy.js?v=604';
-import {npcAdmin} from './npc-admin.js?v=604';
-import {rpChannels} from './rp.js?v=604';
+import {moscowClock,climateAdmin} from './weather.js?v=605';
+import {economy} from './economy.js?v=605';
+import {npcAdmin} from './npc-admin.js?v=605';
+import {rpChannels} from './rp.js?v=605';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=604';
+import {releases} from './updates.js?v=605';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
