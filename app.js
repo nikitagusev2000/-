@@ -1,5 +1,5 @@
-import {releases} from './updates.js?v=402';
-import {campaignHub} from './campaign.js?v=401';
+import {releases} from './updates.js?v=403';
+import {campaignHub} from './campaign.js?v=403';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
 const stats=['Сила','Скорость','Ловкость','Выносливость','Интеллект','Восприятие'];
