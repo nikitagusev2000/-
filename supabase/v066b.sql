@@ -1,0 +1,11 @@
+begin;
+create table public.rpn_calendar(id int primary key check(id=1),game_date date not null default '0850-01-01',anchor_date date not null default ((now() at time zone 'Europe/Moscow')::date),running boolean not null default true);
+insert into public.rpn_calendar(id) values(1);
+create table public.rpn_world_news(id uuid primary key default gen_random_uuid(),title text not null check(length(title) between 1 and 200),body text not null check(length(body) between 1 and 12000),kind text not null check(kind in ('Событие','Газета','Объявление')),faction text not null check(faction in ('Общий','Парадиз','Марли')),created_at timestamptz not null default now());
+alter table public.rpn_calendar enable row level security;
+alter table public.rpn_world_news enable row level security;
+create policy calendar_read on public.rpn_calendar for select to authenticated using(true);
+create policy calendar_staff on public.rpn_calendar for update to authenticated using(public.my_role() in ('admin','master')) with check(public.my_role() in ('admin','master'));
+create policy news_read on public.rpn_world_news for select to authenticated using(faction='Общий' or public.my_role() in ('admin','master') or exists(select 1 from public.characters c where c.owner_id=auth.uid() and c.world='Атака титанов' and c.status='approved' and c.life_state='active' and c.details->>'faction'=faction));
+create policy news_staff on public.rpn_world_news for all to authenticated using(public.my_role() in ('admin','master')) with check(public.my_role() in ('admin','master'));
+commit;
