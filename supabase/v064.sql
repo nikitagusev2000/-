@@ -1,0 +1,11 @@
+begin;
+create table public.rpn_climate(id integer primary key check(id=1),season text not null default 'Автоматически' check(season in ('Автоматически','Зима','Весна','Лето','Осень')));
+insert into public.rpn_climate values(1,'Автоматически');
+create table public.rpn_weather(channel_id uuid primary key references public.rp_channels on delete cascade,condition text not null check(condition in ('Автоматически','Ясно','Переменная облачность','Пасмурно','Дождь','Туман','Сильный ветер','Гроза','Снег','Шторм')),temperature integer check(temperature between -60 and 60));
+alter table public.rpn_climate enable row level security;
+alter table public.rpn_weather enable row level security;
+create policy climate_read on public.rpn_climate for select to authenticated using(true);
+create policy weather_read on public.rpn_weather for select to authenticated using(true);
+create policy climate_staff on public.rpn_climate for update to authenticated using(public.my_role() in ('admin','master')) with check(public.my_role() in ('admin','master'));
+create policy weather_staff on public.rpn_weather for all to authenticated using(public.my_role() in ('admin','master')) with check(public.my_role() in ('admin','master'));
+commit;
