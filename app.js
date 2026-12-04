@@ -1,8 +1,8 @@
-import {economy} from './economy.js?v=601';
-import {npcAdmin} from './npc-admin.js?v=601';
-import {rpChannels} from './rp.js?v=601';
+import {economy} from './economy.js?v=602';
+import {npcAdmin} from './npc-admin.js?v=602';
+import {rpChannels} from './rp.js?v=602';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=601';
+import {releases} from './updates.js?v=602';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
