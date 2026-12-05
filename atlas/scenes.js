@@ -1,4 +1,4 @@
-import {districtAnchors} from './district-anchors.js?v=6102';
+import {districtAnchors} from './district-anchors.js?v=6103';
 // Artwork has its own coordinate space (1000 × 700). Game IDs and saved coordinates remain in Supabase.
 export const atlasScenes=Object.freeze({
   world:'world.svg',
@@ -13,19 +13,31 @@ export const atlasScenes=Object.freeze({
   krolva:'krolva.svg',
   utopia:'utopia.svg',
   yarkel:'yarkel.svg',
-  quinta:'quinta.svg'
+  quinta:'quinta.svg',
+  'underground':'underground.svg',
+  'giant-forest':'giant-forest.svg',
+  'paradis-coast':'paradis-coast.svg',
+  'outside-walls':'outside-walls.svg',
+  'rural-lands':'rural-lands.svg',
+  'ragako':'ragako.svg',
+  'utgard':'utgard.svg',
+  'wall-maria':'wall-maria.svg',
+  'wall-rose':'wall-rose.svg',
+  'wall-sina':'wall-sina.svg',
+  'training-ground':'training-ground.svg',
+  'barracks':'barracks.svg'
 });
 export function sceneId(faction,district){
   if(faction==='Мир'&&!district)return 'world';
   if(faction==='Парадиз'&&!district)return 'paradis';
   if(faction==='Марли'&&district==='Город Марли')return 'marley-city';
-  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras','Стохесс':'stohess','Орвуд':'orvud','Каранес':'karanes','Крольва':'krolva','Кролва':'krolva','Утопия':'utopia','Яркель':'yarkel','Квинта':'quinta'})[district]||null;
+  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras','Стохесс':'stohess','Орвуд':'orvud','Каранес':'karanes','Крольва':'krolva','Кролва':'krolva','Утопия':'utopia','Яркель':'yarkel','Квинта':'quinta','Подземный город':'underground','Лес гигантских деревьев':'giant-forest','Побережье Парадиза':'paradis-coast','За стенами':'outside-walls','Сельские земли':'rural-lands','Рагако':'ragako','Утгард':'utgard','Стена Мария':'wall-maria','Стена Роза':'wall-rose','Стена Сина':'wall-sina','Тренировочная площадка':'training-ground','Казармы':'barracks'})[district]||null;
   return null;
 }
 export function drawScene(svg,target,faction,district){
   const id=sceneId(faction,district),file=atlasScenes[id];
   if(!file)return false;
-  const image=svg('image',{href:new URL('./maps/'+file+'?v=6102',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
+  const image=svg('image',{href:new URL('./maps/'+file+'?v=6103',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
   target.append(image);
   return true;
 }
@@ -90,4 +102,29 @@ export function cityAnchor(district,name,fullPath,index=0){
   if(match(/таверн/))return [40,48];
  }
  return fallback[index%fallback.length];
+}
+
+// Coordinates correspond to the individual terrain illustrations.
+export function specialAnchor(faction,district,name,index=0){
+ const id=sceneId(faction,district),n=name.toLowerCase();
+ const tables={
+  underground:[[/таверн/,[81,24.3]],[/переул/,[21,78.6]],[/жил|дом/,[21,28.6]],[/нижн|тоннел/,[79,76.6]],[/галере|площад|подзем/,[51,46.3]]],
+  'giant-forest':[[/лагер|стоянк/,[77,76]],[/троп|пут/,[27,60]],[/поля|лес/,[50,50]]],
+  'paradis-coast':[[/берег|пляж|побереж/,[40.4,50]],[/троп|дорог/,[60,66.4]]],
+  'outside-walls':[[/лагер|стоянк|сбор/,[42,55.7]],[/гор/,[75,24.3]],[/лес/,[16,32.9]],[/дорог|троп/,[30,52]]],
+  'rural-lands':[[/сбор|деревн|поселен|сельские/,[50,50]],[/окрест|пол|угод|ферм/,[21,28.3]]],
+  ragako:[[/сбор|рагако|центр/,[50,50]],[/окрест|пол|ферм/,[80,81.4]]],
+  utgard:[[/сбор/,[50,77.7]],[/окрест/,[25,54]],[/двор/,[50,60]],[/замок|утгард/,[50,46]]],
+  'training-ground':[[/казарм/,[38,33]],[/препят/,[50,72]],[/плац|трениров/,[50,55.7]]],
+  barracks:[[/жил|спаль/,[34,33]],[/служеб|склад/,[64,65]],[/двор|казарм/,[50,50]]]
+ };
+ if(id?.startsWith('wall-')){
+  if(/ворот|пропуск/.test(n))return [50,49.3];
+  if(/башн/.test(n))return [35.2,48];
+  if(/внутрен/.test(n))return [50,76];
+  if(/наруж|внеш/.test(n))return [50,23];
+  return [[25.3,47.4],[50,49.3],[74.8,51.1]][index%3];
+ }
+ const list=tables[id];if(!list)return null;
+ return list.find(([re])=>re.test(n))?.[1]||list[index%list.length][1];
 }
