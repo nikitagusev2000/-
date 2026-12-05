@@ -65,3 +65,5 @@ body.rp-mode .hero,body.rp-mode #world-clock{display:none}body.rp-mode .workspac
 
 /* Dedicated atlas */
 .territory-map .map-viewport{height:clamp(420px,72vh,850px);max-height:none;aspect-ratio:auto}.territory-map .map-surface{height:100%}.territory-map .map-lines text{font-weight:600}.territory-map .map-pin:hover{z-index:20;outline:1px solid #f4dca4}.territory-map .map-tools{position:relative;gap:6px}@media(max-width:700px){.territory-map .map-viewport{height:58vh;min-height:320px}}
+
+.atlas-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;color:#d9cba9}.atlas-breadcrumb button{padding:5px 10px}.atlas-breadcrumb strong{font-size:14px}.territory-map .map-pin{max-width:115px;white-space:normal}.territory-map .map-pin.selected{z-index:25}.territory-map .map-viewport{overscroll-behavior:contain}.territory-map .map-lines{pointer-events:none}.territory-map .map-directory{max-height:240px}.territory-map .map-info{border-left:3px solid #9d936d;padding:12px}
