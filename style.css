@@ -112,3 +112,36 @@ body.rp-mode .hero,body.rp-mode #world-clock{display:none}body.rp-mode .workspac
 .territory-map:fullscreen .atlas-workspace{grid-template-columns:minmax(0,1fr) minmax(245px,300px)}
 .territory-map:fullscreen .map-viewport{width:100%;margin:0}
 @media(max-width:1100px){.territory-map .atlas-workspace,.territory-map:fullscreen .atlas-workspace{grid-template-columns:minmax(0,1fr)}.territory-map .atlas-side .map-directory{max-height:280px}}
+
+/* Atlas 0.6.10.6: optional atmospheric overlays, never intercept map controls. */
+.territory-map .atlas-atmosphere-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:9px 12px;margin:0 0 10px;background:#2b3529;border:1px solid #766b4e;border-radius:5px;color:#ede0bc;font-size:13px;font-variant-numeric:tabular-nums}
+.territory-map .atlas-atmosphere-bar small{flex-basis:100%;color:#b8bea6;font-size:11px}
+.territory-map .atlas-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none!important;isolation:isolate}
+.territory-map .atlas-atmosphere.hidden{display:none}
+.territory-map .atlas-atmosphere>div{position:absolute;inset:0;pointer-events:none!important}
+.territory-map .atlas-season-tint,.territory-map .atlas-light-tint,.territory-map .atlas-weather-tint{transition:background .6s,opacity .6s}
+.territory-map .atlas-atmosphere[data-season="winter"] .atlas-season-tint{background:linear-gradient(135deg,#edf0e6b0,#dbe8ee24 70%,#eff4ec80);mix-blend-mode:screen;opacity:.31}
+.territory-map .atlas-atmosphere[data-season="spring"] .atlas-season-tint{background:#c0da6d;mix-blend-mode:soft-light;opacity:.23}
+.territory-map .atlas-atmosphere[data-season="summer"] .atlas-season-tint{background:#d5c461;mix-blend-mode:soft-light;opacity:.14}
+.territory-map .atlas-atmosphere[data-season="autumn"] .atlas-season-tint{background:linear-gradient(145deg,#d4a34a,#a86836);mix-blend-mode:soft-light;opacity:.35}
+.territory-map .atlas-atmosphere[data-phase="night"] .atlas-light-tint{background:radial-gradient(ellipse at 40% 35%,#263d7850,#131e3fbb);opacity:.79}
+.territory-map .atlas-atmosphere[data-phase="dawn"] .atlas-light-tint{background:linear-gradient(130deg,#f6c2876e,#735e8f4d 65%,#334f784d);opacity:.75}
+.territory-map .atlas-atmosphere[data-phase="dusk"] .atlas-light-tint{background:linear-gradient(120deg,#dca06e55,#5e507b7d 65%,#2638576e);opacity:.82}
+.territory-map .atlas-atmosphere[data-phase="day"] .atlas-light-tint{background:linear-gradient(140deg,#fff0b923,transparent 55%,#243b2220)}
+.territory-map .atlas-atmosphere[data-phase="underground"] .atlas-light-tint{background:radial-gradient(ellipse at 50% 45%,transparent 35%,#15181943)}
+.territory-map .atlas-atmosphere[data-weather="partly"] .atlas-weather-tint{background:linear-gradient(155deg,transparent,#73828e2b 40%,transparent 65%)}
+.territory-map .atlas-atmosphere[data-weather="cloudy"] .atlas-weather-tint{background:#65747b;opacity:.2}
+.territory-map .atlas-atmosphere[data-weather="rain"] .atlas-weather-tint{background:#536e7c;opacity:.24}
+.territory-map .atlas-atmosphere[data-weather="storm"] .atlas-weather-tint,.territory-map .atlas-atmosphere[data-weather="sea-storm"] .atlas-weather-tint{background:#364b62;opacity:.34}
+.territory-map .atlas-atmosphere[data-weather="snow"] .atlas-weather-tint{background:#c5d6dc;opacity:.18}
+.territory-map .atlas-atmosphere:is([data-weather="rain"],[data-weather="storm"],[data-weather="sea-storm"]) .atlas-precipitation{background-image:repeating-linear-gradient(115deg,transparent 0 37px,#e1f1f855 38px,#e1f1f855 39px,transparent 40px 74px);background-size:105px 95px;opacity:.62;animation:atlas-rain .8s linear infinite}
+.territory-map .atlas-atmosphere:is([data-weather="storm"],[data-weather="sea-storm"]) .atlas-precipitation{opacity:.9;animation-duration:.42s}
+.territory-map .atlas-atmosphere[data-weather="snow"] .atlas-precipitation{background-image:radial-gradient(circle at 19px 17px,#fff 1.6px,transparent 2.3px),radial-gradient(circle at 43px 62px,#f4f8ed 1.1px,transparent 1.9px),radial-gradient(circle at 71px 36px,#fff 2px,transparent 2.8px);background-size:96px 112px,121px 89px,153px 139px;opacity:.75;animation:atlas-snow 6s linear infinite}
+.territory-map .atlas-atmosphere[data-weather="fog"] .atlas-mist{inset:-15%;background:radial-gradient(ellipse at 24% 44%,#e9ece2a0,transparent 40%),radial-gradient(ellipse at 78% 62%,#d6e3e5a0,transparent 46%),linear-gradient(5deg,transparent,#d6ded67a,transparent);opacity:.68;animation:atlas-mist 15s ease-in-out infinite alternate}
+.territory-map .atlas-atmosphere[data-weather="wind"] .atlas-mist{background:repeating-linear-gradient(170deg,transparent 0 65px,#f7e4be32 66px,transparent 69px 115px);background-size:170px 130px;opacity:.55;animation:atlas-wind 2.3s linear infinite}
+.territory-map .atlas-atmosphere.still>div{animation:none!important;transition:none!important}
+@keyframes atlas-rain{to{background-position:-105px 95px}}
+@keyframes atlas-snow{to{background-position:96px 112px,-121px 89px,153px 139px}}
+@keyframes atlas-mist{to{transform:translateX(8%) translateY(-3%)}}
+@keyframes atlas-wind{to{background-position:170px 0}}
+@media(prefers-reduced-motion:reduce){.territory-map .atlas-atmosphere>div{animation:none!important;transition:none!important}}
