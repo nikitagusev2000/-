@@ -1,4 +1,4 @@
-import {districtAnchors} from './district-anchors.js?v=61061';
+import {districtAnchors} from './district-anchors.js?v=61062';
 // Artwork has its own coordinate space (1000 × 700). Game IDs and saved coordinates remain in Supabase.
 export const atlasScenes=Object.freeze({
   world:'world.svg',
@@ -42,7 +42,7 @@ export function sceneId(faction,district){
 export function drawScene(svg,target,faction,district){
   const id=sceneId(faction,district),file=atlasScenes[id];
   if(!file)return false;
-  const image=svg('image',{href:new URL('./maps/'+file+'?v=61061',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
+  const image=svg('image',{href:new URL('./maps/'+file+'?v=61062',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
   target.append(image);
   return true;
 }
