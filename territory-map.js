@@ -1,6 +1,6 @@
-import {atmosphereController} from './atlas/atmosphere.js?v=61061';
-import {roomKind,zoneList,rankRooms} from './atlas/interaction.js?v=61061';
-import {drawScene,marleyAnchor,cityAnchor,sceneId,specialAnchor} from './atlas/scenes.js?v=61061';
+import {atmosphereController} from './atlas/atmosphere.js?v=61062';
+import {roomKind,zoneList,rankRooms} from './atlas/interaction.js?v=61062';
+import {drawScene,marleyAnchor,cityAnchor,sceneId,specialAnchor} from './atlas/scenes.js?v=61062';
 function localAtlas(svg,drawing,district,faction,rooms,path){
 const d=(tag,a)=>drawing.append(svg(tag,a)), rect=(x,y,w,h,fill,stroke='#70664e')=>d('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':1.5}), line=(p,c,w)=>d('path',{d:p,fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}), circle=(x,y,r,fill)=>d('circle',{cx:x,cy:y,r,fill}), text=(x,y,t)=>{const n=svg('text',{x,y,fill:'#efe2bd','font-size':16,'text-anchor':'middle','paint-order':'stroke',stroke:'#35392e','stroke-width':3});n.textContent=t;drawing.append(n)};
 let seed=[...district].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0),73)>>>0;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
