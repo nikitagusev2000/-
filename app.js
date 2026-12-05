@@ -1,13 +1,13 @@
 import {reputationDirectory} from './reputation.js?v=6072';
-import {world} from './world.js?v=607';
-import {moscowClock,climateAdmin} from './weather.js?v=607';
+import {world} from './world.js?v=6074';
+import {moscowClock,climateAdmin} from './weather.js?v=6074';
 import {economy} from './economy.js?v=607';
 import {npcAdmin} from './npc-admin.js?v=607';
 import {npcAdmin as npcAdminNext} from './npc-admin-v067.js?v=607';
 import {npcQuests} from './npc-quests.js?v=607';
-import {rpChannels} from './rp.js?v=6073';
+import {rpChannels} from './rp.js?v=6074';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=6073';
+import {releases} from './updates.js?v=6074';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
@@ -53,4 +53,4 @@ function menuOpen(open){sidebar.classList.toggle('menu-open',open);menuToggle.se
 menuToggle.onclick=()=>menuOpen(!sidebar.classList.contains('menu-open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page');document.body.classList.toggle('rp-mode',b.dataset.view==='rp');menuOpen(false);return run(views[b.dataset.view])});
 await run(async()=>{if(config.url&&config.anonKey){const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');client=createClient(config.url,config.anonKey);const {data}=await client.auth.getSession();user=data.session?.user||null}await load();views.characters()});
-const worldClock=document.querySelector('#world-clock');if(worldClock)moscowClock(worldClock);
+const worldClock=document.querySelector('#world-clock');if(worldClock)moscowClock(worldClock,client);
