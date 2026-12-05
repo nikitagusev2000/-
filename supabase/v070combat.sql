@@ -77,8 +77,7 @@ begin
  select * into b from public.characters where id=bid;
  if a.id is null or b.id is null or a.owner_id is distinct from auth.uid() or a.owner_id=b.owner_id
  or a.world<>'Атака титанов' or b.world<>'Атака титанов' or a.status<>'approved' or b.status<>'approved'
- or a.life_state<>'active' or b.life_state<>'active' or a.campaign_id is distinct from b.campaign_id
- and coalesce(a.campaign_id,'00000000-0000-4000-8000-000000000001'::uuid)<>coalesce(b.campaign_id,'00000000-0000-4000-8000-000000000001'::uuid)
+ or a.life_state<>'active' or b.life_state<>'active' or coalesce(a.campaign_id,'00000000-0000-4000-8000-000000000001'::uuid)<>coalesce(b.campaign_id,'00000000-0000-4000-8000-000000000001'::uuid)
  then raise exception 'Нужны два активных одобренных персонажа разных игроков одной кампании'; end if;
  select l.channel_id into ch from public.rpn_locations l join public.rpn_locations t on t.channel_id=l.channel_id
  join public.rp_channels c on c.id=l.channel_id
@@ -100,13 +99,14 @@ declare d public.rpn_duels%rowtype; a public.characters%rowtype; b public.charac
  damage integer:=0; msg text; hp integer; stam integer; initiative_a integer; initiative_b integer;
 begin
  if auth.uid() is null then raise exception 'Войдите в аккаунт';end if;
+ if move is null or move not in ('accept','decline','cancel','surrender','attack','quick','guard','rest') then raise exception 'Неизвестное действие';end if;
  perform pg_advisory_xact_lock(700070);
  select * into d from public.rpn_duels where id=did for update;
  if d.id is null or not (auth.uid() in(d.challenger_owner,d.opponent_owner) or public.my_role() in('admin','master')) then raise exception 'Бой недоступен';end if;
  if expected is distinct from d.version then raise exception 'Бой уже изменился, обновите страницу';end if;
  if move='cancel' and (d.status='pending' or d.status='active') then
    update public.rpn_duels set status='cancelled',turn_id=null,version=version+1,updated_at=now() where id=did;
-   insert into public.rpn_duel_log(duel_id,step,actor_id,action,body) values(did,d.version+1,coalesce(cid,d.challenger_id),'cancel','Бой отменён без изменения медицинской карты.');
+   insert into public.rpn_duel_log(duel_id,step,actor_id,action,body) values(did,d.version+1,case when auth.uid()=d.opponent_owner then d.opponent_id else d.challenger_id end,'cancel','Бой отменён без изменения медицинской карты.');
    return;
  end if;
  if cid is null or cid not in(d.challenger_id,d.opponent_id) then raise exception 'Неверный персонаж';end if;
