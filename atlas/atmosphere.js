@@ -1,5 +1,5 @@
-import {cityLights} from './city-lights.js?v=61062';
-import {terrainLights} from './terrain-lights.js?v=61062';
+import {cityLights} from './city-lights.js?v=6107';
+import {terrainLights} from './terrain-lights.js?v=6107';
 import {gameDate,locationWeather,setGameCalendar} from '../weather.js?v=6074';
 
 const clock=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -37,16 +37,16 @@ function buildLighting(host,scene){
 export function atmosphereController({client,query,el,map,surface,getContext}){
  const bar=el('div',null,{class:'atlas-atmosphere-bar'}),clockText=el('span'),weatherText=el('span'),stateText=el('small');
  bar.append(clockText,weatherText,stateText);
- let calendar=null,overrides=[],loaded=false,failed=false,enabled=true,animated=true,layer=null,lightHost=null,lightScene=null,signature='',busy=false;
+ let calendar=null,overrides=[],loaded=false,failed=false,enabled=true,animated=true,layer=null,lightHost=null,lightScene=null,requestedScene=null,signature='',busy=false;
  function paint(){
   if(!map.isConnected)return;
-  const ctx=getContext(),s=atmosphereState(new Date(),calendar,ctx.room,ctx.channels,overrides,ctx.underground);
+  const now=new Date(),ctx=getContext(),s=atmosphereState(now,calendar,ctx.room,ctx.channels,overrides,ctx.underground);
   clockText.textContent=s.clock+' МСК · '+(s.date||'Дата недоступна')+' · '+s.phaseName;
   const w=s.weather;
   weatherText.textContent=w?w.icon+' '+w.name+' · '+(w.temp>0?'+':'')+w.temp+' °C · '+w.season+(ctx.underground?' (на поверхности)':''):'Выберите локацию для местной погоды';
   stateText.textContent=failed?(loaded?'Последние полученные данные погоды':'Погода недоступна'):!loaded?'Загрузка игрового климата':ctx.overview?'Обзор территории: освещение по времени, без местных осадков':ctx.underground?'Подземная карта: постоянное освещение':ctx.room?'Погода: '+ctx.room.name+(w?.region&&w.region!==ctx.room.name?' / '+w.region:''):'Нет игрового канала для определения погоды';
-  if(!layer||layer.parentNode!==surface){layer=el('div',null,{class:'atlas-atmosphere','aria-hidden':'true'});for(const cls of ['atlas-season-tint','atlas-light-tint','atlas-weather-tint','atlas-night-lights','atlas-precipitation','atlas-mist']){const n=el('div',null,{class:cls});layer.append(n);if(cls==='atlas-night-lights')lightHost=n}surface.append(layer);signature='';lightScene=null}
-  const scene=ctx.scene||'';if(lightScene!==scene){buildLighting(lightHost,scene);lightScene=scene}lightHost.style.opacity=String(ctx.underground?0:lightLevel(new Date()));const next=[enabled,animated,ctx.overview,ctx.underground,s.phase,s.season,s.condition,Boolean(w),scene].join('|');
+  if(!layer){layer=el('div',null,{class:'atlas-atmosphere','aria-hidden':'true'});for(const cls of ['atlas-season-tint','atlas-light-tint','atlas-weather-tint','atlas-night-lights','atlas-precipitation','atlas-mist']){const n=el('div',null,{class:cls});layer.append(n);if(cls==='atlas-night-lights')lightHost=n}signature='';lightScene=null}if(layer.parentNode!==surface)surface.append(layer);
+  const scene=ctx.scene||'';const level=ctx.underground||!enabled?0:lightLevel(now);if(requestedScene!==scene){lightHost.replaceChildren();lightScene=null;requestedScene=scene}if(level>0&&lightScene!==scene){buildLighting(lightHost,scene);lightScene=scene}const opacity=String(level);if(lightHost.style.opacity!==opacity)lightHost.style.opacity=opacity;const next=[enabled,animated,ctx.overview,ctx.underground,s.phase,s.season,s.condition,Boolean(w),scene].join('|');
   if(signature===next)return;signature=next;
   layer.className='atlas-atmosphere'+(!enabled?' hidden':'')+(!animated?' still':'');
   layer.dataset.phase=ctx.underground?'underground':s.phase;
