@@ -5,9 +5,9 @@ import {economy} from './economy.js?v=607';
 import {npcAdmin} from './npc-admin.js?v=607';
 import {npcAdmin as npcAdminNext} from './npc-admin-v067.js?v=607';
 import {npcQuests} from './npc-quests.js?v=607';
-import {rpChannels} from './rp.js?v=6072';
+import {rpChannels} from './rp.js?v=6073';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=6072';
+import {releases} from './updates.js?v=6073';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
@@ -50,7 +50,7 @@ const views={reputation:()=>reputationDirectory({client,user,role,root,el,field,
 const collapse=document.querySelector('.desktop-collapse');if(collapse){try{document.body.classList.toggle('nav-compact',localStorage.getItem('rpn-compact')==='1')}catch{}collapse.onclick=()=>{const on=document.body.classList.toggle('nav-compact');try{localStorage.setItem('rpn-compact',on?'1':'0')}catch{}};for(const b of document.querySelectorAll('[data-view]')){b.title=b.textContent.trim();b.setAttribute('aria-label',b.title)}}
 const sidebar=document.querySelector('header'),menuToggle=document.querySelector('.menu-toggle');
 function menuOpen(open){sidebar.classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',String(open))}
-menuToggle.onclick=()=>menuOpen(!sidebar.classList.contains('menu-open'));
+menuToggle.onclick=()=>menuOpen(!sidebar.classList.contains('menu-open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page');document.body.classList.toggle('rp-mode',b.dataset.view==='rp');menuOpen(false);return run(views[b.dataset.view])});
 await run(async()=>{if(config.url&&config.anonKey){const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');client=createClient(config.url,config.anonKey);const {data}=await client.auth.getSession();user=data.session?.user||null}await load();views.characters()});
 const worldClock=document.querySelector('#world-clock');if(worldClock)moscowClock(worldClock);
