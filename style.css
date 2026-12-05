@@ -145,3 +145,11 @@ body.rp-mode .hero,body.rp-mode #world-clock{display:none}body.rp-mode .workspac
 @keyframes atlas-mist{to{transform:translateX(8%) translateY(-3%)}}
 @keyframes atlas-wind{to{background-position:170px 0}}
 @media(prefers-reduced-motion:reduce){.territory-map .atlas-atmosphere>div{animation:none!important;transition:none!important}}
+
+/* 0.6.10.6.1 — warm windows and lanterns above the evening tint. */
+.territory-map .atlas-atmosphere[data-phase="evening"] .atlas-light-tint{background:radial-gradient(ellipse at 28% 18%,#b3846750,#23345399 75%);opacity:.88}
+.territory-map .atlas-night-lights{opacity:0;transition:opacity 1.2s linear}
+.territory-map .atlas-night-lights svg{width:100%;height:100%;display:block;pointer-events:none}
+.territory-map .atlas-atmosphere[data-phase="day"] .atlas-night-lights,.territory-map .atlas-atmosphere[data-phase="underground"] .atlas-night-lights{visibility:hidden}
+.territory-map .atlas-atmosphere.still .atlas-night-lights{transition:none}
+@media(prefers-reduced-motion:reduce){.territory-map .atlas-night-lights{transition:none}}
