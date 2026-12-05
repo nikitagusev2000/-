@@ -1,5 +1,5 @@
-import {cityLights} from './city-lights.js?v=61061';
-import {terrainLights} from './terrain-lights.js?v=61061';
+import {cityLights} from './city-lights.js?v=61062';
+import {terrainLights} from './terrain-lights.js?v=61062';
 import {gameDate,locationWeather,setGameCalendar} from '../weather.js?v=6074';
 
 const clock=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
