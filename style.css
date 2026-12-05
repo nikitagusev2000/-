@@ -81,3 +81,34 @@ body.rp-mode .hero,body.rp-mode #world-clock{display:none}body.rp-mode .workspac
 .territory-map .atlas-hide-labels .atlas-room:is(:hover,:focus-visible,.selected):after{content:attr(data-label);position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-size:12px;font-family:system-ui,sans-serif;line-height:1.25;white-space:normal;width:max-content;max-width:150px;padding:5px 8px;border:1px solid #a88f61;border-radius:4px;color:#fff0cc;background:#30372e;box-shadow:0 2px 5px #171a16a0;pointer-events:none}
 .territory-map:fullscreen .map-viewport{width:min(100%,calc(70vh * 10 / 7));height:auto;aspect-ratio:10/7;margin-inline:auto}
 @media(max-width:700px){.territory-map .map-viewport{height:auto;aspect-ratio:10/7;min-height:0}.territory-map .atlas-hide-labels .atlas-room{width:20px;height:20px;min-width:20px;min-height:20px}.territory-map .atlas-hide-labels .atlas-room:before{line-height:16px}}
+
+/* Atlas 0.6.10.5: interactive layer and location inspector */
+.territory-map .atlas-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,290px);gap:14px;align-items:start}
+.territory-map .atlas-side{min-width:0;display:flex;flex-direction:column;gap:9px}
+.territory-map .atlas-side .map-info{margin:0;overflow-wrap:anywhere}
+.territory-map .atlas-side .map-info h3{margin:8px 0 4px}
+.territory-map .atlas-side .map-info h4{margin:13px 0 6px}
+.territory-map .atlas-side .map-directory{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow:auto}
+.territory-map .atlas-directory-title{margin:0;padding:7px 0;color:#e0cda2;border-bottom:1px solid #756b50}
+.territory-map .atlas-directory-group{display:flex;flex-direction:column;gap:4px}
+.territory-map .atlas-directory-group h5{margin:5px 0;color:#b9b69b;font-size:12px}
+.territory-map .atlas-directory-room{display:block;width:100%;text-align:left;white-space:normal}
+.territory-map .atlas-directory-room.current{border-color:#e3c98d;background:#665237;color:#fff1cc}
+.territory-map .atlas-directory-room.occupied{border-left:3px solid #a9c985}
+.territory-map .atlas-kind-filter{width:auto;min-width:140px;max-width:100%;margin:0}
+.territory-map .map-viewport{margin:0;min-width:0}
+.territory-map .atlas-zone-layer{pointer-events:none}
+.territory-map .atlas-zone{fill:#e9c783;fill-opacity:0;stroke:#71522e;stroke-opacity:0;stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:all;cursor:pointer;transition:fill-opacity .15s,stroke-opacity .15s}
+.territory-map .atlas-zone.approximate{stroke-dasharray:4 3}
+.territory-map .atlas-zone:is(:hover,:focus-visible,.highlighted){fill-opacity:.23;stroke-opacity:.9;outline:none}
+.territory-map .atlas-zone.highlighted{stroke:#f4da9b;stroke-width:3;fill-opacity:.25}
+.territory-map .atlas-hide-labels .atlas-room:before{content:attr(data-symbol);font-family:system-ui,sans-serif;font-weight:700}
+.territory-map .atlas-hide-labels .atlas-room.occupied:before{content:attr(data-count);font-size:12px}
+.territory-map .atlas-room.own-character{outline:3px solid #e8cd89;outline-offset:2px}
+.territory-map .atlas-occupant{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.territory-map .atlas-avatar{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:#4e6040;color:#e5edcf;border:1px solid #8d9b6f}
+.territory-map .atlas-room-type{color:#d8bd85}
+.territory-map .map-info button{display:block;width:100%;margin:5px 0;white-space:normal}
+.territory-map:fullscreen .atlas-workspace{grid-template-columns:minmax(0,1fr) minmax(245px,300px)}
+.territory-map:fullscreen .map-viewport{width:100%;margin:0}
+@media(max-width:1100px){.territory-map .atlas-workspace,.territory-map:fullscreen .atlas-workspace{grid-template-columns:minmax(0,1fr)}.territory-map .atlas-side .map-directory{max-height:280px}}
