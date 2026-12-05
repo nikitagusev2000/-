@@ -153,3 +153,9 @@ body.rp-mode .hero,body.rp-mode #world-clock{display:none}body.rp-mode .workspac
 .territory-map .atlas-atmosphere[data-phase="day"] .atlas-night-lights,.territory-map .atlas-atmosphere[data-phase="underground"] .atlas-night-lights{visibility:hidden}
 .territory-map .atlas-atmosphere.still .atlas-night-lights{transition:none}
 @media(prefers-reduced-motion:reduce){.territory-map .atlas-night-lights{transition:none}}
+
+/* Atlas 0.6.10.7 — keyboard and narrow-screen usability */
+.territory-map .map-tools button:focus-visible,.territory-map .map-directory button:focus-visible,.territory-map .atlas-kind-filter:focus-visible{outline:2px solid #f1d39a;outline-offset:2px}
+.territory-map .map-tools input[type="text"],.territory-map .map-tools input:not([type]){min-width:0;max-width:100%}
+.territory-map .atlas-side{max-width:100%}.territory-map .map-directory button{overflow-wrap:anywhere}
+@media(max-width:700px){.territory-map .atlas-atmosphere-bar{font-size:12px;padding:7px 8px}.territory-map .map-tools{gap:5px}.territory-map .atlas-toggle{min-height:30px}.territory-map .atlas-kind-filter{flex:1 1 140px}.territory-map .map-directory{overscroll-behavior:contain}}
