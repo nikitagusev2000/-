@@ -8,17 +8,38 @@ const trail=p=>{line(p,'#756c4f',13);line(p,'#d5c39b',9)};
 rect(0,0,1000,700,kind==='cave'?'#25282a':'#a9b18a','none');
 if(kind==='city'||kind==='capital'){
 const profiles=[[/шиг/i,'Шиганшина', 'south', 'river', 0], [/трост/i,'Трост','south','market',1],[/каран/i,'Каранес','east','trade',2],[/крол|кроль/i,'Крольва','west','fields',3],[/утоп/i,'Утопия','north','fort',4],[/стох/i,'Стохесс','east','avenue',5],[/орвуд/i,'Орвуд','north','fort',6],[/яркел/i,'Яркель','west','trade',7],[/квинт/i,'Квинта','west','fields',8],[/митрас/i,'Митрас','capital','palace',9]];
-const profile=profiles.find(p=>p[0].test(district));if(profile){const [,city,side,theme,index]=profile;const capital=side==='capital',angle={south:0,east:-90,west:90,north:180,capital:0}[side];const g=svg('g',{transform:'translate(500 350) rotate('+angle+') translate(-500 -350)'});drawing.append(g);const add=(tag,a)=>g.append(svg(tag,a));const P=(p,c,w)=>add('path',{d:p,fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round'});const R=(x,y,w,h,fill)=>add('rect',{x,y,width:w,height:h,fill,stroke:'#655947','stroke-width':1});const C=(x,y,r,fill)=>add('circle',{cx:x,cy:y,r,fill});const outline=capital?'M500 65L805 165 870 410 700 610 300 610 130 410 195 165Z':'M190 155H810V370Q790 600 500 625Q210 600 190 370Z';
+const profile=profiles.find(p=>p[0].test(district));if(profile){const [,city,side,theme,index]=profile;const capital=side==='capital',angle={south:0,east:-90,west:90,north:180,capital:0}[side];const g=svg('g',{transform:'translate(500 350) rotate('+angle+') scale('+(Math.abs(angle)===90?.69:1)+') translate(-500 -350)'});drawing.append(g);const add=(tag,a)=>g.append(svg(tag,a));const P=(p,c,w)=>add('path',{d:p,fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round'});const R=(x,y,w,h,fill)=>add('rect',{x,y,width:w,height:h,fill,stroke:'#655947','stroke-width':1});const C=(x,y,r,fill)=>add('circle',{cx:x,cy:y,r,fill});const outline=capital?'M500 65L805 165 870 410 700 610 300 610 130 410 195 165Z':'M190 155H810V370Q790 600 500 625Q210 600 190 370Z';
 add('path',{d:outline,fill:'#c7b999',stroke:'#6d6654','stroke-width':2});for(let i=0;i<120;i++){const x=30+rnd()*940,y=25+rnd()*650;if(x<155||x>845||y>640){C(x,y,5+rnd()*9,'#61794e')}}
-const roads=capital?['M500 75V610','M150 350H850','M260 180L740 530','M740 180L260 530']:theme==='river'?['M300 155V540','M700 155V540','M190 320H810','M190 470H810']:theme==='avenue'?['M500 155V620','M260 250H740','M240 420H760','M320 155V540','M680 155V540']:['M500 155V620','M210 290Q500 240 790 290','M230 450Q500 510 770 450','M320 155L350 560','M680 155L650 560'];
-for(let row=0;row<9;row++)for(let col=0;col<13;col++){const x=218+col*43+(rnd()-.5)*12,y=180+row*43+(rnd()-.5)*12;if(y>470&&Math.hypot((x-500)/1.3,y-370)>225)continue;if(Math.abs(x-500)<75&&Math.abs(y-350)<75)continue;if(theme==='river'&&Math.abs(x-500)<55)continue;const w=15+rnd()*18,h=17+rnd()*15;R(x+3,y+4,w,h,'#93836c');R(x,y,w,h,['#985e48','#b08359','#806e5d','#a36e50'][Math.floor(rnd()*4)]);P('M'+(x+w/2)+' '+y+'v'+h,'#e0ba8e',1)}
-for(const road of roads){P(road,'#9b8c70',17);P(road,'#e8d9b5',12)}
-if(theme==='river'){P('M500 0Q465 180 500 350T500 700','#557e88',48);P('M500 0Q465 180 500 350T500 700','#8fb3b6',36);for(const y of [320,470]){R(455,y-9,90,18,'#d5c3a0')}}
-else if(theme==='palace'){R(425,275,150,145,'#e0d0a8');R(450,295,100,100,'#8d7661');for(const [x,y] of [[430,280],[570,280],[430,415],[570,415]])C(x,y,15,'#766c59')}
-else{R(440,305,120,90,theme==='fields'?'#b0ad77':'#dfcfaa');if(theme==='fort'){R(450,315,100,24,'#8d7963');R(450,360,100,24,'#8d7963')}else for(let i=0;i<5;i++)R(450+i*20,325,13,13,'#a47752')}
+const plans=[
+[[260,205,175,100,'homes'],[565,205,175,100,'homes'],[255,365,180,125,'market'],[570,365,165,125,'military']],
+[[245,190,210,110,'market'],[550,190,195,110,'homes'],[260,380,180,130,'homes'],[560,380,180,130,'military']],
+[[235,190,190,125,'market'],[560,190,190,125,'warehouse'],[260,390,180,120,'homes'],[565,390,160,120,'homes']],
+[[245,190,195,125,'fields'],[560,190,190,125,'homes'],[260,390,175,125,'homes'],[565,390,170,125,'fields']],
+[[240,190,205,125,'military'],[555,190,205,125,'military'],[270,390,160,120,'homes'],[565,390,160,120,'market']],
+[[240,190,190,120,'garden'],[570,190,190,120,'manor'],[260,390,180,120,'homes'],[560,390,180,120,'market']],
+[[245,190,195,125,'military'],[560,190,190,125,'homes'],[265,390,170,125,'garden'],[560,390,175,125,'military']],
+[[240,190,200,125,'warehouse'],[560,190,190,125,'market'],[260,390,180,125,'homes'],[560,390,180,125,'garden']],
+[[245,190,195,125,'fields'],[560,190,190,125,'fields'],[260,390,180,125,'market'],[560,390,180,125,'homes']],
+[[235,190,190,125,'manor'],[575,190,190,125,'garden'],[260,435,175,100,'market'],[565,435,175,100,'manor']]
+];const words={homes:'Жилой квартал',market:'Торговые ряды',military:'Гарнизон',warehouse:'Склады',fields:'Сады и угодья',garden:'Городской сад',manor:'Особняки'};
+const captions=[];const caption=(x,y,t)=>{const rad=angle*Math.PI/180;captions.push([500+(x-500)*Math.cos(rad)-(y-350)*Math.sin(rad),350+(x-500)*Math.sin(rad)+(y-350)*Math.cos(rad),t])};
+const roof=(x,y,w,h,color)=>{R(x+4,y+5,w,h,'#8d806b');R(x,y,w,h,color);add('path',{d:'M'+x+' '+y+'L'+(x+w/2)+' '+(y+h/2)+'L'+(x+w)+' '+y+'V'+(y+h)+'L'+(x+w/2)+' '+(y+h/2)+'L'+x+' '+(y+h)+'Z',fill:'#382e25',opacity:.14});P('M'+(x+w/2)+' '+(y+2)+'v'+(h-4),'#e3bc91',1.5);};
+for(const [x,y,w,h,type] of plans[index]){
+R(x-8,y-8,w+16,h+16,'#b6a98a');R(x,y,w,h,type==='garden'||type==='fields'?'#9da775':'#d5c7a8');
+if(type==='garden'||type==='fields'){for(let i=0;i<5;i++){P('M'+(x+12+i*(w-24)/4)+' '+(y+12)+'v'+(h-24),'#778656',type==='fields'?5:2);for(let j=0;j<4;j++)C(x+12+i*(w-24)/4,y+15+j*(h-30)/3,6,'#536d48')}P('M'+x+' '+(y+h/2)+'h'+w,'#e0d2af',6)}
+else if(type==='military'||type==='warehouse'||type==='manor'){for(let i=0;i<3;i++)roof(x+10+i*(w-20)/3,y+10,(w-40)/3,32,type==='military'?'#77786c':'#9b6349');R(x+18,y+58,w-36,h-70,'#c2b18d');if(type==='manor')C(x+w/2,y+h*.72,10,'#72999b');else for(let j=0;j<4;j++)P('M'+(x+25)+' '+(y+65+j*9)+'h'+(w-50),'#a49371',1)}
+else if(type==='market'){for(let i=0;i<6;i++){roof(x+8+i*(w-16)/6,y+8,18,24,'#a36a4d');roof(x+8+i*(w-16)/6,y+h-32,18,24,'#9a7551')}for(let i=0;i<5;i++)R(x+15+i*(w-30)/5,y+h/2-7,14,14,i%2?'#b67854':'#d3b16e')}
+else{for(let row=0;row<3;row++)for(let col=0;col<6;col++){const xx=x+6+col*(w-12)/6,yy=y+6+row*(h-12)/3;roof(xx,yy,15+rnd()*7,19+rnd()*7,['#985e48','#b08359','#806e5d','#a36e50'][Math.floor(rnd()*4)])}}
+caption(x+w/2,y+h+19,words[type]);
+}
+const roads=capital?['M500 65V610','M150 350H850']:theme==='river'?['M300 155V185','M700 155V185','M190 345H810','M500 530V625']:['M500 155V625','M190 345H810','M220 550Q500 575 780 550'];
+for(const road of roads){P(road,'#9b8c70',19);P(road,'#eadbb8',13);P(road,'#b5a78a',1)}
+if(theme==='river'){P('M500 0Q465 180 500 350T500 700','#557e88',48);P('M500 0Q465 180 500 350T500 700','#8fb3b6',36);R(455,336,90,18,'#d5c3a0');caption(500,320,'Каменный мост')}
+else if(capital){R(435,275,130,145,'#e0d0a8');roof(455,295,90,100,'#82776b');for(const [x,y] of [[440,280],[560,280],[440,415],[560,415]])C(x,y,13,'#766c59');caption(500,430,'Королевский дворец')}
+else{R(455,310,90,70,'#dfcfaa');C(500,345,13,'#73989b');caption(500,395,'Главная площадь')}
 P(outline,'#514e43',24);P(outline,'#b9b3a0',15);if(!capital){P('M0 155H1000','#514e43',30);P('M0 155H1000','#c0b9a6',19);for(const y of [155,615]){R(475,y-18,50,36,'#81796b');R(490,y-18,20,36,'#d8c9a8')}}
 for(const [x,y] of [[190,155],[810,155],[500,625]])if(!capital)C(x,y,15,'#8e8878');
-text(500,680,capital?'Столичный район':'Укреплённый городской район');return kind;
+for(const [x,y,t] of captions){const n=svg('text',{x,y,fill:'#493e30','font-size':12,'font-family':'Georgia','text-anchor':'middle','paint-order':'stroke',stroke:'#e6d9b8','stroke-width':3});n.textContent=t;drawing.append(n)}text(500,680,capital?'Столичный район':'Укреплённый городской район');return kind;
 }}
 if(kind==='wild'||kind==='rural'||kind==='wall'||kind==='coast'||kind==='fort'||kind==='neutral'){
 for(let i=0;i<22;i++)d('ellipse',{cx:rnd()*1000,cy:rnd()*700,rx:50+rnd()*160,ry:20+rnd()*80,fill:i%2?'#84956d':'#c1bb90',opacity:.45});
