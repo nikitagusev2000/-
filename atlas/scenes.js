@@ -1,3 +1,4 @@
+import {districtAnchors} from './district-anchors.js?v=6102';
 // Artwork has its own coordinate space (1000 × 700). Game IDs and saved coordinates remain in Supabase.
 export const atlasScenes=Object.freeze({
   world:'world.svg',
@@ -5,19 +6,26 @@ export const atlasScenes=Object.freeze({
   'marley-city':'marley-city.svg',
   shiganshina:'shiganshina.svg',
   trost:'trost.svg',
-  mitras:'mitras.svg'
+  mitras:'mitras.svg',
+  stohess:'stohess.svg',
+  orvud:'orvud.svg',
+  karanes:'karanes.svg',
+  krolva:'krolva.svg',
+  utopia:'utopia.svg',
+  yarkel:'yarkel.svg',
+  quinta:'quinta.svg'
 });
 export function sceneId(faction,district){
   if(faction==='Мир'&&!district)return 'world';
   if(faction==='Парадиз'&&!district)return 'paradis';
   if(faction==='Марли'&&district==='Город Марли')return 'marley-city';
-  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras'})[district]||null;
+  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras','Стохесс':'stohess','Орвуд':'orvud','Каранес':'karanes','Крольва':'krolva','Кролва':'krolva','Утопия':'utopia','Яркель':'yarkel','Квинта':'quinta'})[district]||null;
   return null;
 }
 export function drawScene(svg,target,faction,district){
   const id=sceneId(faction,district),file=atlasScenes[id];
   if(!file)return false;
-  const image=svg('image',{href:new URL('./maps/'+file+'?v=6101',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
+  const image=svg('image',{href:new URL('./maps/'+file+'?v=6102',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
   target.append(image);
   return true;
 }
@@ -46,6 +54,12 @@ export function marleyAnchor(name,fullPath,index=0){
 export function cityAnchor(district,name,fullPath,index=0){
  const n=name.toLowerCase(),p=fullPath.toLowerCase();
  const id=sceneId('Парадиз',district);
+ const zones=districtAnchors[id];
+ if(zones){
+   const type=/ворот|пропуск/.test(n)?'gate':/площад/.test(n)?'square':/собор|церк|храм/.test(n)?'church':/казарм|гарнизон|штаб|плац|трениров/.test(n)?'military':/склад/.test(n)?'warehouse':/рынок|торгов/.test(n)?'market':/сад|парк/.test(n)?'garden':/поле|ферм|угод/.test(n)?'field':/особняк|дворян/.test(n)?'manor':'homes';
+   const choices=zones[type]||zones.homes||zones.square;
+   return type==='gate'&&zones.gate?zones.gate[/внутрен/.test(n)?0:1]:choices[index%choices.length];
+ }
  if(!['shiganshina','trost','mitras'].includes(id))return null;
  const fallback=id==='mitras'?[[33,34],[66,36],[34,66],[67,65],[22,51],[78,51]]:[[24,32],[40,32],[60,32],[76,42],[29,69],[42,72],[58,72],[74,69]];
  const match=(re)=>re.test(n)||re.test(p.split(' / ').slice(1).join(' / '));
