@@ -1,4 +1,4 @@
-import {districtAnchors} from './district-anchors.js?v=6103';
+import {districtAnchors} from './district-anchors.js?v=61031';
 // Artwork has its own coordinate space (1000 × 700). Game IDs and saved coordinates remain in Supabase.
 export const atlasScenes=Object.freeze({
   world:'world.svg',
@@ -25,19 +25,20 @@ export const atlasScenes=Object.freeze({
   'wall-rose':'wall-rose.svg',
   'wall-sina':'wall-sina.svg',
   'training-ground':'training-ground.svg',
-  'barracks':'barracks.svg'
+  'barracks':'barracks.svg',
+  'cadet-camp':'cadet-camp.svg'
 });
 export function sceneId(faction,district){
   if(faction==='Мир'&&!district)return 'world';
   if(faction==='Парадиз'&&!district)return 'paradis';
   if(faction==='Марли'&&district==='Город Марли')return 'marley-city';
-  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras','Стохесс':'stohess','Орвуд':'orvud','Каранес':'karanes','Крольва':'krolva','Кролва':'krolva','Утопия':'utopia','Яркель':'yarkel','Квинта':'quinta','Подземный город':'underground','Лес гигантских деревьев':'giant-forest','Побережье Парадиза':'paradis-coast','За стенами':'outside-walls','Сельские земли':'rural-lands','Рагако':'ragako','Утгард':'utgard','Стена Мария':'wall-maria','Стена Роза':'wall-rose','Стена Сина':'wall-sina','Тренировочная площадка':'training-ground','Казармы':'barracks'})[district]||null;
+  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras','Стохесс':'stohess','Орвуд':'orvud','Каранес':'karanes','Крольва':'krolva','Кролва':'krolva','Утопия':'utopia','Яркель':'yarkel','Квинта':'quinta','Подземный город':'underground','Лес гигантских деревьев':'giant-forest','Побережье Парадиза':'paradis-coast','За стенами':'outside-walls','Сельские земли':'rural-lands','Рагако':'ragako','Утгард':'utgard','Стена Мария':'wall-maria','Стена Роза':'wall-rose','Стена Сина':'wall-sina','Тренировочная площадка':'training-ground','Казармы':'barracks','Кадетский лагерь':'cadet-camp'})[district]||null;
   return null;
 }
 export function drawScene(svg,target,faction,district){
   const id=sceneId(faction,district),file=atlasScenes[id];
   if(!file)return false;
-  const image=svg('image',{href:new URL('./maps/'+file+'?v=6103',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
+  const image=svg('image',{href:new URL('./maps/'+file+'?v=61031',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
   target.append(image);
   return true;
 }
@@ -108,6 +109,7 @@ export function cityAnchor(district,name,fullPath,index=0){
 export function specialAnchor(faction,district,name,index=0){
  const id=sceneId(faction,district),n=name.toLowerCase();
  const tables={
+  'cadet-camp':[[/ворот/,[50,80]],[/казарм|спаль/,[30.5,31]],[/столов/,[49.2,27]],[/штаб|инструктор/,[68.8,27]],[/препят/,[29.8,55]],[/упм/,[69.7,55]],[/лазарет|мед/,[30.9,74]],[/арсенал|склад/,[69.1,74]],[/лес/,[89.5,49]],[/плац|трениров/,[50.5,55]]],
   underground:[[/таверн/,[81,24.3]],[/переул/,[21,78.6]],[/жил|дом/,[21,28.6]],[/нижн|тоннел/,[79,76.6]],[/галере|площад|подзем/,[51,46.3]]],
   'giant-forest':[[/лагер|стоянк/,[77,76]],[/троп|пут/,[27,60]],[/поля|лес/,[50,50]]],
   'paradis-coast':[[/берег|пляж|побереж/,[40.4,50]],[/троп|дорог/,[60,66.4]]],
