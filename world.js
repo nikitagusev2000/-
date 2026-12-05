@@ -1,4 +1,4 @@
-import {territoryMap} from './territory-map.js?v=6081';
+import {territoryMap} from './territory-map.js?v=6082';
 import {weatherPanel,gameDate,setGameCalendar} from './weather.js?v=6074';
 export async function world({client,user,role,root,el,button,field,choice,query,heading},selected=''){
 heading('Игровой мир');if(!client||!user)return;
