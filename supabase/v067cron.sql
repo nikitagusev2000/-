@@ -1,0 +1,1 @@
+select cron.schedule('rpn-npc-social','*/5 * * * *','select public.npc_social_tick();');
