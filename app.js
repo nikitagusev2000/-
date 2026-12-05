@@ -7,7 +7,7 @@ import {npcAdmin as npcAdminNext} from './npc-admin-v067.js?v=607';
 import {npcQuests} from './npc-quests.js?v=607';
 import {rpChannels} from './rp.js?v=6090';
 import {military} from './military.js?v=5021';
-import {releases} from './updates.js?v=6074';
+import {releases} from './updates.js?v=60901';
 import {campaignHub} from './campaign.js?v=404';
 import {config} from './config.js';
 const root=document.querySelector('#app'), notice=document.querySelector('#notice');
