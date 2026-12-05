@@ -1,11 +1,11 @@
 import {reputationDirectory} from './reputation.js?v=6072';
-import {world,atlas} from './world.js?v=60834';
+import {world,atlas} from './world.js?v=60835';
 import {moscowClock,climateAdmin} from './weather.js?v=6074';
 import {economy} from './economy.js?v=607';
 import {npcAdmin} from './npc-admin.js?v=607';
 import {npcAdmin as npcAdminNext} from './npc-admin-v067.js?v=607';
 import {npcQuests} from './npc-quests.js?v=607';
-import {rpChannels} from './rp.js?v=60834';
+import {rpChannels} from './rp.js?v=60835';
 import {military} from './military.js?v=5021';
 import {releases} from './updates.js?v=6074';
 import {campaignHub} from './campaign.js?v=404';
