@@ -15,8 +15,7 @@ export function atmosphereState(now,calendar,room,channels,overrides=[],undergro
 const overviewLights={world:[[285,300,1],[810,340,1]],paradis:[[500,300,1],[500,500,1],[500,440,1],[665,300,1],[270,300,1],[500,160,1],[582,300,1],[418,300,1],[500,232,1],[335,300,1],[440,385,1]],marley:[[320,385,1],[240,490,1],[720,434,1],[680,175,1]]};
 export function lightLevel(now){
  const t=(now.getUTCHours()+3)%24+now.getUTCMinutes()/60+now.getUTCSeconds()/3600;
- if(t>=22||t<5)return 1;
- if(t>=19)return .15+(t-19)*.85/3;
+ if(t>=19||t<5)return 1;
  if(t<7)return Math.max(0,1-(t-5)/2);
  return 0;
 }
