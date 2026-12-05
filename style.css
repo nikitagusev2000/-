@@ -54,3 +54,5 @@ body.rp-mode .hero,body.rp-mode #world-clock{display:none}body.rp-mode .workspac
 
 /* Atlas v0.6.7.6 */
 .map-viewport{height:auto;aspect-ratio:10/7;max-height:none;background:#77989a}.map-surface{min-width:0;min-height:0;background:#77989a}.map-pin{background:#393b2e;color:#fff0c9;border-color:#d4c49a;font-size:12px;box-shadow:0 2px 5px #0005}.map-pin.occupied{background:#455b35;border-color:#d2e9a3}.map-pin:hover{z-index:5;background:#74623e}.map-directory{max-height:180px}@media(max-width:700px){.map-viewport{aspect-ratio:1/1}.map-pin{font-size:10px;max-width:95px;padding:3px}}
+
+.atlas-city{font-size:11px;padding:4px 7px;max-width:110px;border-radius:4px;background:#303e2eeb}.atlas-city.occupied{background:#526d35}.map-viewport{border:2px solid #a99b70;box-shadow:inset 0 0 18px #0004}.map-lines text{paint-order:stroke;stroke:#d8cfaa;stroke-width:2px;stroke-linejoin:round}.map-pin:focus-visible{outline:3px solid #ffe5a0;z-index:8}
