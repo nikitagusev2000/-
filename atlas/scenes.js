@@ -2,18 +2,22 @@
 export const atlasScenes=Object.freeze({
   world:'world.svg',
   paradis:'paradis.svg',
-  'marley-city':'marley-city.svg'
+  'marley-city':'marley-city.svg',
+  shiganshina:'shiganshina.svg',
+  trost:'trost.svg',
+  mitras:'mitras.svg'
 });
 export function sceneId(faction,district){
   if(faction==='Мир'&&!district)return 'world';
   if(faction==='Парадиз'&&!district)return 'paradis';
   if(faction==='Марли'&&district==='Город Марли')return 'marley-city';
+  if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras'})[district]||null;
   return null;
 }
 export function drawScene(svg,target,faction,district){
   const id=sceneId(faction,district),file=atlasScenes[id];
   if(!file)return false;
-  const image=svg('image',{href:new URL('./maps/'+file+'?v=61001',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
+  const image=svg('image',{href:new URL('./maps/'+file+'?v=6101',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
   target.append(image);
   return true;
 }
@@ -36,4 +40,40 @@ export function marleyAnchor(name,fullPath,index=0){
   if(/торгов|рынок/.test(n))return [65,86];
   if(/жил|дом/.test(n))return [46,41];
   return [[28,18],[47,64],[84,64],[90,86]][index%4];
+}
+
+// Positions follow the artwork; database overrides still take precedence.
+export function cityAnchor(district,name,fullPath,index=0){
+ const n=name.toLowerCase(),p=fullPath.toLowerCase();
+ const id=sceneId('Парадиз',district);
+ if(!['shiganshina','trost','mitras'].includes(id))return null;
+ const fallback=id==='mitras'?[[33,34],[66,36],[34,66],[67,65],[22,51],[78,51]]:[[24,32],[40,32],[60,32],[76,42],[29,69],[42,72],[58,72],[74,69]];
+ const match=(re)=>re.test(n)||re.test(p.split(' / ').slice(1).join(' / '));
+ if(id==='mitras'){
+  if(match(/дворец|королевск/))return [50,49];
+  if(match(/сад|парк/))return [50,60];
+  if(match(/собор|церк|храм/))return [31,54];
+  if(match(/рынок|торгов/))return [75,64];
+  if(match(/ворот/))return [50,/север/.test(p)?9:91.7];
+  if(match(/площад/))return [50,60];
+  if(match(/особняк|богат|аристократ/))return [66,33];
+ }else if(id==='shiganshina'){
+  if(match(/мост/))return [50,39.3];
+  if(match(/рынок|торгов|площад/))return [38.7,48];
+  if(match(/казарм|гарнизон|штаб|плац/))return [76,30];
+  if(match(/сад|парк/))return [61,69];
+  if(match(/ворот/))return [50,/внутрен|север/.test(p)?20:91];
+  if(match(/склад/))return [76,48];
+  if(match(/таверн/))return [23,48];
+ }else{
+  if(match(/площад/))return [50,50];
+  if(match(/рынок|торгов/))return [23,31];
+  if(match(/казарм|гарнизон|штаб/))return [76,30];
+  if(match(/плац|трениров/))return [75,68];
+  if(match(/ворот/))return [50,/внутрен|север/.test(p)?20:91];
+  if(match(/сад|парк/))return [40,82];
+  if(match(/склад/))return [75,48];
+  if(match(/таверн/))return [40,48];
+ }
+ return fallback[index%fallback.length];
 }
