@@ -1,4 +1,4 @@
-import {weatherPanel} from './weather.js?v=604';
+import {weatherPanel} from './weather.js?v=6074';
 export async function rpChannels({client,user,role,root,el,button,field,choice,query,heading}){
 heading('РП-каналы');if(!client||!user){root.append(el('p','Войдите в аккаунт'));return}
 const staff=['admin','master'].includes(role),channels=await query(client.from('rp_channels').select('*').order('sort_order').order('name')),chars=await query(client.from('characters').select('*').eq('owner_id',user.id).eq('world','Атака титанов').eq('status','approved').eq('life_state','active'));
