@@ -1,4 +1,4 @@
-import {districtAnchors} from './district-anchors.js?v=61031';
+import {districtAnchors} from './district-anchors.js?v=6104';
 // Artwork has its own coordinate space (1000 × 700). Game IDs and saved coordinates remain in Supabase.
 export const atlasScenes=Object.freeze({
   world:'world.svg',
@@ -26,19 +26,23 @@ export const atlasScenes=Object.freeze({
   'wall-sina':'wall-sina.svg',
   'training-ground':'training-ground.svg',
   'barracks':'barracks.svg',
-  'cadet-camp':'cadet-camp.svg'
+  'cadet-camp':'cadet-camp.svg',
+  marley:'marley.svg',
+  'marley-mainland':'marley-mainland.svg',
+  'marley-port':'marley-port.svg',
+  'marley-base':'marley-base.svg'
 });
 export function sceneId(faction,district){
   if(faction==='Мир'&&!district)return 'world';
   if(faction==='Парадиз'&&!district)return 'paradis';
-  if(faction==='Марли'&&district==='Город Марли')return 'marley-city';
+  if(faction==='Марли')return district?({'Город Марли':'marley-city','Материк Марли':'marley-mainland','Порт Марли':'marley-port','Военная база':'marley-base'})[district]||null:'marley';
   if(faction==='Парадиз'&&district)return ({'Шиганшина':'shiganshina','Трост':'trost','Митрас':'mitras','Стохесс':'stohess','Орвуд':'orvud','Каранес':'karanes','Крольва':'krolva','Кролва':'krolva','Утопия':'utopia','Яркель':'yarkel','Квинта':'quinta','Подземный город':'underground','Лес гигантских деревьев':'giant-forest','Побережье Парадиза':'paradis-coast','За стенами':'outside-walls','Сельские земли':'rural-lands','Рагако':'ragako','Утгард':'utgard','Стена Мария':'wall-maria','Стена Роза':'wall-rose','Стена Сина':'wall-sina','Тренировочная площадка':'training-ground','Казармы':'barracks','Кадетский лагерь':'cadet-camp'})[district]||null;
   return null;
 }
 export function drawScene(svg,target,faction,district){
   const id=sceneId(faction,district),file=atlasScenes[id];
   if(!file)return false;
-  const image=svg('image',{href:new URL('./maps/'+file+'?v=61031',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
+  const image=svg('image',{href:new URL('./maps/'+file+'?v=6104',import.meta.url).href,x:0,y:0,width:1000,height:700,preserveAspectRatio:'none'});
   target.append(image);
   return true;
 }
@@ -109,6 +113,9 @@ export function cityAnchor(district,name,fullPath,index=0){
 export function specialAnchor(faction,district,name,index=0){
  const id=sceneId(faction,district),n=name.toLowerCase();
  const tables={
+  'marley-mainland':[[/поселен|деревн|материк/,[50,50]],[/железн|вокзал/,[59,82]],[/гор/,[53,21]],[/пол|ферм|сельск/,[17,70]]],
+  'marley-port':[[/берег/,[51,87]],[/причал|порт/,[42,42]],[/склад/,[68.5,34]],[/вокзал|железн/,[81.5,83]],[/улиц|жил/,[89.5,43]]],
+  'marley-base':[[/сбор|плац|база/,[50,53.5]],[/окрест/,[12,55]],[/казарм/,[35.5,29]],[/штаб/,[64,29]],[/склад/,[71.6,52]],[/ворот|въезд/,[50,84]],[/учеб|трениров/,[28,53]]],
   'cadet-camp':[[/ворот/,[50,80]],[/казарм|спаль/,[30.5,31]],[/столов/,[49.2,27]],[/штаб|инструктор/,[68.8,27]],[/препят/,[29.8,55]],[/упм/,[69.7,55]],[/лазарет|мед/,[30.9,74]],[/арсенал|склад/,[69.1,74]],[/лес/,[89.5,49]],[/плац|трениров/,[50.5,55]]],
   underground:[[/таверн/,[81,24.3]],[/переул/,[21,78.6]],[/жил|дом/,[21,28.6]],[/нижн|тоннел/,[79,76.6]],[/галере|площад|подзем/,[51,46.3]]],
   'giant-forest':[[/лагер|стоянк/,[77,76]],[/троп|пут/,[27,60]],[/поля|лес/,[50,50]]],
